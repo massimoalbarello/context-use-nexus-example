@@ -1,17 +1,4 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "Preserve",
-    "moduleResolution": "bundler",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["bun"],
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "paths": {
-      "context-assets/*": ["./node_modules/@context-use/context-use/src/*"]
-    }
-  },
-  "include": ["*.ts", "web/*.ts", "test/*.ts"]
+  "extends": "./packages/typescript-config/base.json",
+  "include": ["commitlint.config.ts", "scripts/**/*.ts"]
 }
