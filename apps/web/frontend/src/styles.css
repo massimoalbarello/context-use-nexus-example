@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@repo/ui/theme.css";
+@import "./styles-nexus.css";
+@source "../../../../packages/ui/src";
+
+body {
+  font-family: Inter, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+dialog {
+  margin: auto;
+}
+button {
+  height: auto;
+}
+#full {
+  width: auto;
+  height: auto;
+}
+.account-controls {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-self: end;
+}
+.signout {
+  color: var(--muted);
+  font-size: 13px;
+}
+.login .bar {
+  display: flex;
+  justify-content: space-between;
+}
+.login-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 30px 0 12px;
+}
+.login-link {
+  color: var(--mint);
+  font-weight: 500;
+  min-height: 44px;
+}
+.login-error {
+  color: #ffb7a6;
+  font-size: 14px;
+}
+.login .privacy {
+  cursor: default;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+.login .point {
+  pointer-events: none;
+}
+.login .cosmos {
+  pointer-events: none;
+}
+#notice {
+  pointer-events: none;
+}
+dialog button {
+  cursor: pointer;
+}
+#info p {
+  margin-top: 12px;
+}
+@media (max-width: 780px) {
+  body:has(.login) {
+    padding-bottom: 0;
+  }
+  .login .home {
+    min-height: calc(100svh - var(--bar));
+  }
+  .login-buttons {
+    flex-direction: column;
+    margin: 16px auto 0;
+    gap: 6px;
+    max-width: 330px;
+  }
+  .login .privacy {
+    margin-top: 4px;
+    justify-content: center;
+  }
+  .account-controls {
+    gap: 15px;
+  }
+  .account-controls .help {
+    font-size: 0;
+    gap: 0;
+  }
+  .signout {
+    padding: 10px 0;
+  }
+}
