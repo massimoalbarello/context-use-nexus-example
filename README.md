@@ -2,7 +2,11 @@
 
 A small Bun photo app that uses [Context Use](https://github.com/massimoalbarello/context-use) as an npm library. Pick photos from a device, explore them on a ring for each year, or browse the gallery. The app stores everything in SQLite and local files. It runs without Open Sync or a separate Context Use server.
 
-[Try the demo](https://nexus-zg0bba.nibrun.app) · [Minimal API example](test/embedded.test.ts) · [Photo storage](vault.ts) · [npm package](https://www.npmjs.com/package/@context-use/context-use)
+[![Deploy on nibrun](https://nibrun.com/button.svg)](https://app.nibrun.com/deploy?name=nexus&binary=https%3A%2F%2Fgithub.com%2Fmassimoalbarello%2Fcontext-use-nexus-example%2Freleases%2Fdownload%2Fv0.1.0%2Fnexus&port=3000&sha256=b7abc2c5ed043847a5e8faf4adee7887e8a4e810d7d917df8a92e8c5c068341f&minimal)
+
+Choose **Deploy nexus** to start your own instance with a fresh vault and persistent storage. The button uses the [prebuilt Linux release](https://github.com/massimoalbarello/context-use-nexus-example/releases/tag/v0.1.0). No local build or API keys are needed.
+
+[Minimal API example](test/embedded.test.ts) · [Photo storage](vault.ts) · [npm package](https://www.npmjs.com/package/@context-use/context-use)
 
 ![Nexus showing sample photos arranged on rings by year and month](docs/nexus.png)
 
@@ -52,11 +56,9 @@ Nexus gives each browser a separate vault. The package's public entry point host
 3. [The adapter](vault.ts) runs the package migrations, opens local storage and creates an `AssetsRepository`. It saves the photo and a thumbnail, then calls `assets.create` with the capture day as the asset name. A content hash prevents duplicate uploads within a vault.
 4. The gallery uses `assets.list` and `assets.find`. Deleting a photo removes its rows from the asset, search and history tables and deletes both files.
 
-The public demo uses an earlier library build. This repository uses a newer beta where Open Sync is optional.
-
 ## Data and access
 
-This is a demo for non-sensitive photos. Anyone with the URL can create a vault. The server operator can read stored files. Each vault holds up to 250 photos. The browser cookie expires one year after the last visit. Clearing cookies or leaving a private session can lose access without deleting the files. There is no account recovery.
+Use non-sensitive photos for this example. Anyone with the URL can create a vault. The server operator can read stored files. Each vault holds up to 250 photos. The browser cookie expires one year after the last visit. Clearing cookies or leaving a private session can lose access without deleting the files. There is no account recovery.
 
 ## Test and build
 
